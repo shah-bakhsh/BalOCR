@@ -2,11 +2,15 @@
 
 Balochi printed-text OCR in Arabic and Latin scripts. This project prepares real image/transcription pairs, adds explicitly synthetic printed Latin images, and adapts a pretrained vision model. It is a research development release; it does not promise perfect OCR or native-speaker certification.
 
-The [BalOCR testing tab on Hugging Face](https://huggingface.co/spaces/shah-bakhsh/balcorpus-balochi-demo) runs the pinned pretrained PaddleOCR-VL-1.6 model on CPU. It accepts printed Arabic and Latin crops and has an example of each script. Full BalOCR fine-tuning remains pending. The Space app and deployment recipes are in `space/`.
+The [BalOCR testing tab on Hugging Face](https://huggingface.co/spaces/shah-bakhsh/balcorpus-balochi-demo) runs the completed BalOCR v2 LoRA adapter on CPU. It accepts printed Arabic and Latin crops and has an example of each script. The Space app and deployment recipes are in `space/`.
 
 ## Current experiment status
 
-The small 40-step hardware pilot completed. The first larger run stopped after 21 steps with a native projector shape error; fresh CUDA processes then failed to initialize and NVML listed only one of the previously available two GPUs. Isolating the healthy GPU by UUID also failed to allocate a CUDA tensor. Full training and release-quality evaluation are **incomplete**, and no trained BalOCR release weights have been published. See [training status](reports/training_status.json). The corrected v2 recipe below removes partial-text overlap missed by the v1 whole-record/Jaccard checks. V1 diagnostic scores must not be treated as an unbiased benchmark.
+**V2 training and evaluation completed.** One CPU training pass processed all 11,043 training examples through 2,761 optimizer updates, then evaluated the base and adapter on all 48 reserved diagnostics. Training took 60.2 hours, with total training/evaluation time of 63.8 hours. The [published adapter](https://huggingface.co/shah-bakhsh/BalOCR) is pinned in the Space to revision `01e46f15f5232ff51b70c2921e65c84c4fad7544`.
+
+Quality remains experimental. Synthetic Latin raw CER improved from 7.62% to 3.46%. Arabic raw CER improved from 198.47% to 160.39%, and Arabic NFC/whitespace CER improved from 201.73% to 72.10%. Seven base and eight adapted Arabic outputs reached the 4,096-token cap and were scored against full references. Repetition and inserted text can produce CER above 100%. See [complete results](reports/full_training_v2.json). Production accuracy and native-speaker certification remain unverified.
+
+The earlier pilot and failed GPU run are retained as historical evidence. V1 diagnostics were superseded by v2 crop/paragraph overlap checks.
 
 ## Actual prepared data
 

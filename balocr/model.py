@@ -41,7 +41,7 @@ def load_model(device='cpu',adapter=None,allow_pascal=False):
     model._balocr_loading_info={k:sorted(v) if isinstance(v,set) else v for k,v in loading.items()}
     if adapter:
         from peft import PeftModel
-        model=PeftModel.from_pretrained(model,adapter)
+        model=PeftModel.from_pretrained(model,adapter,torch_device=device)
     return model.to(device),processor
 
 def encode(processor,image,text=None,max_pixels=401408):

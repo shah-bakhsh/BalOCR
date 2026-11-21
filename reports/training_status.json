@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-10",
+  "date": "2026-11-21",
   "base_model": "PaddlePaddle/PaddleOCR-VL-1.6",
   "hardware": "NVIDIA TITAN X Pascal 12 GB",
   "pilot_optimizer_steps_completed": 40,
   "pilot_is_release_model": false,
   "v1_full_run_optimizer_steps_completed_before_failure": 21,
   "v1_diagnostics_superseded": true,
-  "v2_full_training_launched": false,
-  "full_model_training_complete": false,
-  "current_blocker": "CUDA driver initialization failed; NVML reports GPU1 Unknown Error",
+  "v2_full_training_launched": true,
+  "full_model_training_complete": true,
+  "current_blocker": null,
   "fresh_allocation_attempts": [
     "healthy GPU UUID with PCI_BUS_ID",
     "PCI index 0 with PCI_BUS_ID"
@@ -16,6 +16,11 @@
   "fresh_allocation_successes": 0,
   "administrator_access_available": false,
   "server_reset_or_reboot_performed_by_project": false,
-  "trained_release_weights_published": false,
-  "adaption_credits_used": 0
+  "trained_release_weights_published": true,
+  "adaption_credits_used": 0,
+  "training_examples": 11043,
+  "optimizer_steps_completed": 2761,
+  "epochs_completed": 1,
+  "evaluation_examples": 48,
+  "model_revision": "01e46f15f5232ff51b70c2921e65c84c4fad7544"
 }

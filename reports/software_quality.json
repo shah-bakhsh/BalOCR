@@ -1,9 +1,10 @@
 {
-  "tests_passed": 31,
+  "tests_passed": 43,
   "independent_source_review": "v2 core code and manifest overlap audit completed; attribution downloader finding addressed",
-  "download_verification": "31-test suite plus independent complete public download and published overlay attribution hashes",
+  "download_verification": "Independent complete public data download and model-release byte checks",
   "native_speaker_certified": false,
-  "full_model_training_complete": false,
+  "full_model_training_complete": true,
   "real_latin_scan_benchmark": false,
-  "arabic_unseen_book_benchmark": false
+  "arabic_unseen_book_benchmark": false,
+  "trained_adapter_live_inference": "Arabic and synthetic Latin image uploads passed on pinned full model revision"
 }

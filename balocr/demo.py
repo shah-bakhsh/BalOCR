@@ -1,4 +1,4 @@
-"""Bounded CPU demo of the actual pretrained OCR base, without a BalOCR adapter."""
+"""Bounded CPU demo of the completed, pinned BalOCR v2 adapter."""
 from functools import lru_cache
 from threading import Lock
 import time
@@ -8,6 +8,8 @@ from PIL import Image, ImageOps
 from .model import load_model, predict
 
 _model_lock = Lock()
+ADAPTER_MODEL = 'shah-bakhsh/BalOCR'
+ADAPTER_REVISION = '01e46f15f5232ff51b70c2921e65c84c4fad7544'
 
 
 def prepare_image(image):
@@ -33,10 +35,18 @@ def format_result(result, elapsed):
 
 
 @lru_cache(maxsize=1)
-def _load_base():
+def _load_ocr():
     import torch
+    from huggingface_hub import snapshot_download
     torch.set_num_threads(2)
-    model, processor = load_model(device='cpu')
+    adapter = snapshot_download(ADAPTER_MODEL, revision=ADAPTER_REVISION, token=False,
+                                allow_patterns=['adapter_config.json', 'adapter_model.safetensors'])
+    try:
+        model, processor = load_model(device='cpu', adapter=adapter)
+    except Exception as exc:
+        # Initialization has no user-image content. Retain its diagnostic cause.
+        print(f'Model initialization failed ({type(exc).__name__}): {exc}', flush=True)
+        raise
     model.eval()
     return model, processor
 
@@ -50,6 +60,6 @@ def recognize(image, max_tokens=768):
     # Also serialize direct calls outside Gradio; concurrent loading duplicates
     # several GB of model weights on the small CPU host.
     with _model_lock:
-        model, processor = _load_base()
+        model, processor = _load_ocr()
         result = predict(model, processor, image, max_new_tokens=int(max_tokens), max_pixels=225792)
     return format_result(result, time.monotonic() - started)

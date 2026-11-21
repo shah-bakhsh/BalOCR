@@ -1,0 +1,21 @@
+{
+  "space": "shah-bakhsh/balcorpus-balochi-demo",
+  "space_revision": "79a69cd37c23b5cc0d3b95b89831ff091c23e176",
+  "model_revision": "01e46f15f5232ff51b70c2921e65c84c4fad7544",
+  "tests": [
+    {
+      "script": "arabic",
+      "upload_and_inference": "PASS",
+      "elapsed_seconds": 12.89,
+      "status": "9.8 seconds \u00b7 45 output tokens."
+    },
+    {
+      "script": "latin_synthetic",
+      "upload_and_inference": "PASS",
+      "elapsed_seconds": 11.2,
+      "status": "8.0 seconds \u00b7 55 output tokens."
+    }
+  ],
+  "balchat_endpoint": "PASS",
+  "software_tests_passed": 43
+}

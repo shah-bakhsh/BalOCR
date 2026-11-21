@@ -1,0 +1,126 @@
+{
+  "training": {
+    "release": "v2 complete one-pass LoRA adaptation",
+    "full_training_complete": true,
+    "base_model": "PaddlePaddle/PaddleOCR-VL-1.6",
+    "base_revision": "132c45f52c0a26ed5a6b2f6bd8e3985794cc27dd",
+    "adapter_parameters": 626688,
+    "weights_sha256": "b58b7dd121c65fff919ee7a9c7a27e767f1e0a021c7788e404bdd0c750a0b866",
+    "manifest_sha256": "11e40f4cf078a4a84bea5cd1482fb69a0095d698a90362e13ad96399b042ae04",
+    "training_examples": 11043,
+    "seen_examples": 11043,
+    "examples_by_script": {
+      "arabic": 10205,
+      "latin": 838
+    },
+    "source_examples": {
+      "academy_ocr_v1": 10205,
+      "wowa_balochi_coastal": 294,
+      "wowa_balochi_turkmen": 268,
+      "wowa_balochi_koroshi": 180,
+      "orientalia_alas": 38,
+      "orientalia_beyond_wall": 58
+    },
+    "epochs": 1,
+    "optimizer_steps": 2761,
+    "device": "cpu",
+    "threads": 4,
+    "dtype": "float32",
+    "seed": 20261110,
+    "learning_rate": 5e-05,
+    "accumulation": 4,
+    "max_pixels": 401408,
+    "max_sequence_length": 4096,
+    "training_seconds": 216613.02214973187,
+    "training_and_evaluation_seconds": 229565.220528848,
+    "evaluation_examples": 48,
+    "native_speaker_reviewed": false,
+    "arabic_unseen_book_independence_verified": false,
+    "real_latin_scan_benchmark": false
+  },
+  "evaluation": {
+    "baseline": {
+      "all": {
+        "examples": 48,
+        "unfinished_predictions": 7,
+        "character_edits": 42633,
+        "reference_characters": 26375,
+        "word_edits": 14005,
+        "reference_words": 5220,
+        "nfc_whitespace_character_edits": 42432,
+        "nfc_whitespace_reference_characters": 25935,
+        "cer": 1.6164170616113744,
+        "wer": 2.6829501915708813,
+        "nfc_whitespace_cer": 1.6360902255639098
+      },
+      "arabic_real": {
+        "examples": 24,
+        "unfinished_predictions": 7,
+        "character_edits": 42245,
+        "reference_characters": 21285,
+        "word_edits": 13732,
+        "reference_words": 4329,
+        "nfc_whitespace_character_edits": 42050,
+        "nfc_whitespace_reference_characters": 20845,
+        "cer": 1.9847310312426591,
+        "wer": 3.172095172095172,
+        "nfc_whitespace_cer": 2.017270328615975
+      },
+      "latin_synthetic": {
+        "examples": 24,
+        "unfinished_predictions": 0,
+        "character_edits": 388,
+        "reference_characters": 5090,
+        "word_edits": 273,
+        "reference_words": 891,
+        "nfc_whitespace_character_edits": 382,
+        "nfc_whitespace_reference_characters": 5090,
+        "cer": 0.0762278978388998,
+        "wer": 0.3063973063973064,
+        "nfc_whitespace_cer": 0.075049115913556
+      }
+    },
+    "adapted": {
+      "all": {
+        "examples": 48,
+        "unfinished_predictions": 8,
+        "character_edits": 34314,
+        "reference_characters": 26375,
+        "word_edits": 3422,
+        "reference_words": 5220,
+        "nfc_whitespace_character_edits": 15203,
+        "nfc_whitespace_reference_characters": 25935,
+        "cer": 1.301004739336493,
+        "wer": 0.6555555555555556,
+        "nfc_whitespace_cer": 0.5861962598804704
+      },
+      "arabic_real": {
+        "examples": 24,
+        "unfinished_predictions": 8,
+        "character_edits": 34138,
+        "reference_characters": 21285,
+        "word_edits": 3311,
+        "reference_words": 4329,
+        "nfc_whitespace_character_edits": 15030,
+        "nfc_whitespace_reference_characters": 20845,
+        "cer": 1.603852478271083,
+        "wer": 0.7648417648417648,
+        "nfc_whitespace_cer": 0.7210362197169585
+      },
+      "latin_synthetic": {
+        "examples": 24,
+        "unfinished_predictions": 0,
+        "character_edits": 176,
+        "reference_characters": 5090,
+        "word_edits": 111,
+        "reference_words": 891,
+        "nfc_whitespace_character_edits": 173,
+        "nfc_whitespace_reference_characters": 5090,
+        "cer": 0.03457760314341847,
+        "wer": 0.12457912457912458,
+        "nfc_whitespace_cer": 0.03398821218074656
+      }
+    },
+    "limitations": "48 v2 diagnostics: Arabic book independence unverified; Latin images synthetic; no native-speaker performance certification."
+  }
+}
