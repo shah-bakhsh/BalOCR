@@ -1,0 +1,53 @@
+{
+  "release": "v3 complete Latin continuation of BalOCR v2",
+  "full_training_complete": true,
+  "base_model": "PaddlePaddle/PaddleOCR-VL-1.6",
+  "base_revision": "132c45f52c0a26ed5a6b2f6bd8e3985794cc27dd",
+  "initial_adapter_revision": "01e46f15f5232ff51b70c2921e65c84c4fad7544",
+  "initial_adapter_sha256": "b58b7dd121c65fff919ee7a9c7a27e767f1e0a021c7788e404bdd0c750a0b866",
+  "weights_sha256": "0eb9e198392f67b38c2c0c9e75157a24062739cc09cbfca794484221add7087b",
+  "adapter_parameters": 626688,
+  "manifest_sha256": "4ff13ef163530ddb24dcf4c76f2e203d3ea3424dd1fc0dcda7b87e2e15d90e38",
+  "epochs_in_this_continuation": 1,
+  "training_examples": 24608,
+  "seen_examples": 24608,
+  "optimizer_steps": 6152,
+  "examples_by_script": {
+    "arabic": 10205,
+    "latin_synthetic": 14403
+  },
+  "new_latin_training_images": 13565,
+  "legacy_replay_images": 11043,
+  "source_csv_records": 55229,
+  "source_csv_sha256": "9463dd0f0c58c45e232d719f8996266ef7b2ceae404c4db3092129e42cc6437b",
+  "source_csv_split": {
+    "train": 55149,
+    "validation": 40,
+    "test": 40
+  },
+  "quarantined_new_blocks": 7,
+  "overlap_excluded_blocks": 0,
+  "evaluation_examples": 128,
+  "evaluation_by_benchmark": {
+    "legacy_v2": 48,
+    "ballatn_validation": 40,
+    "ballatn_test": 40
+  },
+  "evaluation_independently_rescored": true,
+  "device": "cpu",
+  "threads": 4,
+  "dtype": "float32",
+  "seed": 20261123,
+  "learning_rate": 2e-05,
+  "accumulation": 4,
+  "max_pixels": 401408,
+  "max_sequence_length": 4096,
+  "training_seconds": 488770.63802359486,
+  "training_and_evaluation_seconds": 503033.1907593431,
+  "native_speaker_reviewed": false,
+  "source_book_independence_verified": false,
+  "real_latin_scan_benchmark": false,
+  "new_source_license": "unspecified",
+  "new_source_training_permission": "user_supplied_authorization",
+  "new_source_text_redistributed": false
+}

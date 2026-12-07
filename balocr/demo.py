@@ -1,6 +1,8 @@
-"""Bounded CPU demo of the completed, pinned BalOCR v2 adapter."""
+"""Bounded CPU demo of the completed, pinned BalOCR v3 adapter."""
 from functools import lru_cache
 from threading import Lock
+import hashlib
+from pathlib import Path
 import time
 
 from PIL import Image, ImageOps
@@ -9,7 +11,10 @@ from .model import load_model, predict
 
 _model_lock = Lock()
 ADAPTER_MODEL = 'shah-bakhsh/BalOCR'
-ADAPTER_REVISION = '01e46f15f5232ff51b70c2921e65c84c4fad7544'
+ADAPTER_REVISION = '602d04257c6f288f194389f26ab2c4894f33a028'
+ADAPTER_WEIGHTS_SHA256 = '0eb9e198392f67b38c2c0c9e75157a24062739cc09cbfca794484221add7087b'
+ADAPTER_CONFIG_SHA256 = '0d2ee293e30b78ed26f8414de9e5e4d1538a8e8495d27cc3e2adb51605a0a120'
+BUNDLED_ADAPTER = Path(__file__).resolve().parents[1] / 'pinned_adapter'
 
 
 def prepare_image(image):
@@ -39,13 +44,24 @@ def _load_ocr():
     import torch
     from huggingface_hub import snapshot_download
     torch.set_num_threads(2)
-    adapter = snapshot_download(ADAPTER_MODEL, revision=ADAPTER_REVISION, token=False,
-                                allow_patterns=['adapter_config.json', 'adapter_model.safetensors'])
     try:
-        model, processor = load_model(device='cpu', adapter=adapter)
+        adapter = BUNDLED_ADAPTER if BUNDLED_ADAPTER.exists() else Path(snapshot_download(
+            ADAPTER_MODEL, revision=ADAPTER_REVISION, token=False,
+            allow_patterns=['adapter_config.json', 'adapter_model.safetensors']))
+        for name, expected in [('adapter_config.json', ADAPTER_CONFIG_SHA256),
+                               ('adapter_model.safetensors', ADAPTER_WEIGHTS_SHA256)]:
+            try:
+                actual = hashlib.sha256((adapter / name).read_bytes()).hexdigest()
+            except OSError as exc:
+                raise RuntimeError('Pinned adapter is incomplete: ' + name) from exc
+            if actual != expected:
+                raise RuntimeError('Pinned adapter checksum mismatch: ' + name)
+        model, processor = load_model(device='cpu', adapter=str(adapter))
     except Exception as exc:
         # Initialization has no user-image content. Retain its diagnostic cause.
         print(f'Model initialization failed ({type(exc).__name__}): {exc}', flush=True)
+        if exc.__cause__:
+            print(f'Initialization cause ({type(exc.__cause__).__name__}): {exc.__cause__}', flush=True)
         raise
     model.eval()
     return model, processor

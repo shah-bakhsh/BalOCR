@@ -4,6 +4,51 @@ import pytest
 from balocr.demo import prepare_image, format_result, recognize
 
 
+@pytest.fixture
+def bundled_adapter(tmp_path, monkeypatch):
+    import hashlib
+    from types import SimpleNamespace
+    from balocr import demo
+    import huggingface_hub
+    config=b'{}'; weights=b'known adapter bytes'
+    (tmp_path/'adapter_config.json').write_bytes(config)
+    (tmp_path/'adapter_model.safetensors').write_bytes(weights)
+    monkeypatch.setattr(demo,'BUNDLED_ADAPTER',tmp_path,raising=False)
+    monkeypatch.setattr(demo,'ADAPTER_CONFIG_SHA256',hashlib.sha256(config).hexdigest(),raising=False)
+    monkeypatch.setattr(demo,'ADAPTER_WEIGHTS_SHA256',hashlib.sha256(weights).hexdigest(),raising=False)
+    def no_download(*args,**kwargs):raise AssertionError('Bundled adapter must not require a Hub download')
+    monkeypatch.setattr(huggingface_hub,'snapshot_download',no_download)
+    calls=[]
+    model=SimpleNamespace(eval=lambda: None)
+    monkeypatch.setattr(demo,'load_model',lambda **kwargs:(calls.append(kwargs) or model,'processor'))
+    demo._load_ocr.cache_clear()
+    yield demo,tmp_path,calls
+    demo._load_ocr.cache_clear()
+
+
+def test_bundled_adapter_loads_without_runtime_hub_request(bundled_adapter):
+    demo,path,calls=bundled_adapter
+    model,processor=demo._load_ocr()
+    assert processor=='processor'
+    assert calls==[{'device':'cpu','adapter':str(path)}]
+
+
+def test_corrupt_bundled_adapter_is_rejected_before_model_loading(bundled_adapter):
+    demo,path,calls=bundled_adapter
+    (path/'adapter_model.safetensors').write_bytes(b'changed bytes')
+    with pytest.raises(RuntimeError,match='checksum'):
+        demo._load_ocr()
+    assert not calls
+
+
+def test_incomplete_bundled_adapter_is_rejected_before_model_loading(bundled_adapter):
+    demo,path,calls=bundled_adapter
+    (path/'adapter_config.json').unlink()
+    with pytest.raises(RuntimeError,match='incomplete'):
+        demo._load_ocr()
+    assert not calls
+
+
 def test_missing_image_rejected_before_model_loading():
     with pytest.raises(ValueError, match='Upload'):
         prepare_image(None)

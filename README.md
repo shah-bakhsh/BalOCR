@@ -2,17 +2,32 @@
 
 Balochi printed-text OCR in Arabic and Latin scripts. This project prepares real image/transcription pairs, adds explicitly synthetic printed Latin images, and adapts a pretrained vision model. It is a research development release; it does not promise perfect OCR or native-speaker certification.
 
-The [BalOCR testing tab on Hugging Face](https://huggingface.co/spaces/shah-bakhsh/balcorpus-balochi-demo) runs the completed BalOCR v2 LoRA adapter on CPU. It accepts printed Arabic and Latin crops and has an example of each script. The Space app and deployment recipes are in `space/`.
+The [BalOCR testing tab on Hugging Face](https://huggingface.co/spaces/shah-bakhsh/balcorpus-balochi-demo) runs the completed BalOCR v3 LoRA adapter on CPU. It accepts printed Arabic and Latin crops and has an example of each script. The Space app and deployment recipes are in `space/`.
 
 ## Current experiment status
 
-**V2 training and evaluation completed.** One CPU training pass processed all 11,043 training examples through 2,761 optimizer updates, then evaluated the base and adapter on all 48 reserved diagnostics. Training took 60.2 hours, with total training/evaluation time of 63.8 hours. The [published adapter](https://huggingface.co/shah-bakhsh/BalOCR) is pinned in the Space to revision `01e46f15f5232ff51b70c2921e65c84c4fad7544`.
+**V3 continuation training and evaluation completed.** Starting from the completed v2 adapter, one additional pass processed all **24,608 training pairs** through **6,152 optimizer updates**. This includes 10,205 real Arabic pairs and 14,403 synthetic Latin pairs: 13,565 new Latin training images plus all 11,043 v2 replay examples. Training took 135.8 hours on four CPU threads, with 139.7 hours including evaluation. Both v2 and v3 were evaluated on the same 128 diagnostics. The [published adapter](https://huggingface.co/shah-bakhsh/BalOCR/tree/v3-latin-complete) is pinned by immutable revision in the Space.
 
-Quality remains experimental. Synthetic Latin raw CER improved from 7.62% to 3.46%. Arabic raw CER improved from 198.47% to 160.39%, and Arabic NFC/whitespace CER improved from 201.73% to 72.10%. Seven base and eight adapted Arabic outputs reached the 4,096-token cap and were scored against full references. Repetition and inserted text can produce CER above 100%. See [complete results](reports/full_training_v2.json). Production accuracy and native-speaker certification remain unverified.
+| Diagnostics | v2 raw CER | v3 raw CER | v2 WER | v3 WER |
+|---|---:|---:|---:|---:|
+| New Latin validation, 40 synthetic crops | 0.2356% | 0.0353% | 1.31% | 0.19% |
+| New Latin test, 40 synthetic crops | 0.2231% | 0.0335% | 1.22% | 0.12% |
+| Earlier Latin, 24 synthetic crops | 3.4578% | 2.6326% | 12.46% | 10.44% |
+| Arabic, 24 real crops | 160.3852% | 109.8003% | 76.48% | 107.74% |
+
+**Arabic WER worsened**, despite lower character error rates. Arabic NFC/whitespace CER changed from 72.10% to 70.53%, with five v3 outputs reaching the 4,096-token cap versus eight v2 outputs. All capped outputs are scored against complete references; insertions and repetition can raise error rates above 100%. See [full v3 results](reports/full_training_v3.json) and [training summary](reports/training_summary_v3.json). Latin results use synthetic images with the same two font families as training, not real scans. Source-book independence and native-speaker certification remain unverified, and Arabic OCR remains unreliable on long text.
+
+V2 completed an earlier 11,043-example pass with 2,761 updates, taking 60.2 hours for training and 63.8 hours including evaluation. Its [weights and public predictions remain available](https://huggingface.co/shah-bakhsh/BalOCR/tree/v2-complete), with [historical metrics](reports/full_training_v2.json).
 
 The earlier pilot and failed GPU run are retained as historical evidence. V1 diagnostics were superseded by v2 crop/paragraph overlap checks.
 
-## Actual prepared data
+## New Latin extension
+
+The user supplied a 55,229-record CSV and confirmed that it was originally written in Latin-script Balochi. It contains 54,423 Naganj lexical entries, 770 Labzank poetry records and 36 prose records. Supplied splits are 55,149 training records, 40 validation and 40 test records. The pipeline preserves spelling and accents, packs short lexical spans into image blocks and retains exact source-span metadata. Rendering produced 13,871 accepted images, including 13,565 new training images; seven unsupported-symbol blocks were quarantined. All 55,149 supplied training IDs are represented. The diagnostic comparison reserves one crop per each of the 80 held-out records plus the earlier 48 diagnostics.
+
+The provider authorized training. A source redistribution license and independently verified author/book provenance were not supplied, so this extension's raw CSV, images, reference labels and predictions are not distributed. Only aggregate metrics, checksums, counts and preparation/training code are published. The frozen server training manifest is `4ff13ef163530ddb24dcf4c76f2e203d3ea3424dd1fc0dcda7b87e2e15d90e38`. The exact executed scripts are in `experiments/latin_extension/`; they require the original experiment paths and private input to reproduce that run.
+
+## Frozen v2 archive data
 
 | Data | Images/pairs | Notes |
 |---|---:|---|
@@ -118,4 +133,4 @@ Before production use, obtain document-level provenance, real Latin scans with e
 
 ## Rights
 
-Source text and paired Arabic data: CC BY 4.0 declarations, with individual attribution in `SOURCES.json` and source metadata. Noto fonts: SIL OFL 1.1, in `assets/fonts/*-OFL.txt`. Base model: Apache 2.0. Project code: MIT. Synthetic rendering is explicitly documented as a modification of source text presentation.
+Earlier v2 source text and paired Arabic data: CC BY 4.0 declarations, with individual attribution in `SOURCES.json` and source metadata. The new privately held Latin CSV has user-provided training authorization and an unspecified source redistribution license. Noto fonts: SIL OFL 1.1, in `assets/fonts/*-OFL.txt`. Base model and published adapters: Apache 2.0. Project code: MIT. Synthetic rendering is explicitly documented as a modification of source text presentation.

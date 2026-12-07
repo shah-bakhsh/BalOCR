@@ -1,0 +1,12 @@
+{
+  "tests_passed": 46,
+  "test_command": "python -m pytest tests -q",
+  "independent_release_review": "PASS",
+  "release_evaluation_rescored": true,
+  "live_arabic_upload_ocr": "PASS",
+  "live_latin_upload_ocr": "PASS",
+  "existing_balchat_endpoint": "PASS",
+  "model_revision": "602d04257c6f288f194389f26ab2c4894f33a028",
+  "space_revision": "13dd995a1c3fcb95730471b679beb71a032ccd95",
+  "native_speaker_certified": false
+}

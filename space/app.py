@@ -31,7 +31,7 @@ with gr.Blocks(title='BalOCR — Balochi OCR testing', delete_cache=(600, 600)) 
 ### Read Balochi text from an image
 Upload printed Arabic- or Latin-script text, then select **Extract text**.
 
-**Testing model: BalOCR v2**, adapted from PaddleOCR-VL-1.6 with one full training pass over 11,043 image/text pairs. Arabic output can contain substantial errors, particularly on long passages. Compare the result with the image.
+**Testing model: BalOCR v3**, continued from v2 with one full pass over 24,608 image/text pairs. Latin diagnostics use synthetic print. Arabic output still has substantial errors, particularly on long passages, and Arabic word error rate worsened in this update. Compare the result with the image.
 ''')
     with gr.Row():
         with gr.Column():

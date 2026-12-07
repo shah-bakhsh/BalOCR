@@ -1,0 +1,46 @@
+{
+  "phase": "published",
+  "repo": "shah-bakhsh/balcorpus-balochi-demo",
+  "commit": "13dd995a1c3fcb95730471b679beb71a032ccd95",
+  "previous_commit": "4dafa9073fee25286d89c7bc7b5b680c62d6f081",
+  "adapter_revision": "602d04257c6f288f194389f26ab2c4894f33a028",
+  "ocr_device": "cpu",
+  "requested_hardware_changed": false,
+  "preserved_files": [
+    "app.py",
+    "inference.py",
+    "serving.py",
+    "requirements.txt",
+    "balocr_demo/shared_app.py"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "19fc11d8c36ad71b7104433805b05045b97d92b3bb6772edf9e91021ceef60ec"
+    },
+    {
+      "path": "balocr_demo/README.md",
+      "sha256": "33c0d46fab49ed6fcf87f6b31752cebba2309075174d8bf6ccb99a59a1b126bf"
+    },
+    {
+      "path": "balocr_demo/app.py",
+      "sha256": "f510c8a76c8083a27834d2671a9a7dc42c9b6edbc7c706a3aa75282ddc1975fd"
+    },
+    {
+      "path": "balocr_demo/balocr/demo.py",
+      "sha256": "ea0b76733542d6cbf3777d9d4eb8f8b253025e98a71b2f538f1d2e0f54f146ec"
+    },
+    {
+      "path": "balocr_demo/pinned_adapter/adapter_config.json",
+      "sha256": "0d2ee293e30b78ed26f8414de9e5e4d1538a8e8495d27cc3e2adb51605a0a120"
+    },
+    {
+      "path": "balocr_demo/pinned_adapter/adapter_model.safetensors",
+      "sha256": "0eb9e198392f67b38c2c0c9e75157a24062739cc09cbfca794484221add7087b"
+    },
+    {
+      "path": "balocr_demo/pinned_adapter/release.json",
+      "sha256": "f4807345246cb77d8a64523c4e3a9fb7f3854b4658b35066ca50651bd073743a"
+    }
+  ]
+}

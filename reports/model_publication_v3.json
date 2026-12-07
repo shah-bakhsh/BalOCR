@@ -1,0 +1,63 @@
+{
+  "phase": "complete",
+  "repo": "shah-bakhsh/BalOCR",
+  "previous_revision": "01e46f15f5232ff51b70c2921e65c84c4fad7544",
+  "revision": "602d04257c6f288f194389f26ab2c4894f33a028",
+  "tag": "v3-latin-complete",
+  "anonymous_downloads_verified": true,
+  "training_examples": 24608,
+  "optimizer_steps": 6152,
+  "evaluation_examples_per_model": 128,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "9d388f80f122fa98786b5f4c9e731c7f07858d1029753b0c1655eb222483518b",
+      "bytes": 4695
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b8c4d7deccd236af023af1c88c4d4e8f0fc2f41914e0fb23a3ec9678fb5a8456",
+      "bytes": 11376
+    },
+    {
+      "path": "adapter_config.json",
+      "sha256": "0d2ee293e30b78ed26f8414de9e5e4d1538a8e8495d27cc3e2adb51605a0a120",
+      "bytes": 1222
+    },
+    {
+      "path": "adapter_model.safetensors",
+      "sha256": "0eb9e198392f67b38c2c0c9e75157a24062739cc09cbfca794484221add7087b",
+      "bytes": 2517256
+    },
+    {
+      "path": "training_summary.json",
+      "sha256": "6862018a8a88f041cea2f530f1374168a0bc2c8bab2435c668ffb4923df03f76",
+      "bytes": 1913
+    },
+    {
+      "path": "evaluation.json",
+      "sha256": "38eac1d51a1a2b4973b119cb3260e5eea7d0460754ac2d608c2a24695e1ed19b",
+      "bytes": 6759
+    },
+    {
+      "path": "SOURCE_CREDITS.md",
+      "sha256": "a3bd9cf32b18e764a479a06a78f84e84d6b7f1cfc92e93da43419a15ce0c7563",
+      "bytes": 1674
+    },
+    {
+      "path": "SOURCES.json",
+      "sha256": "ee84151a1305855c872cb19e97d7ae407cc4f78c185e673bf80178c54d8bc7bd",
+      "bytes": 4506
+    },
+    {
+      "path": "continue_latin_cpu.py",
+      "sha256": "b03cf8883945e3fa4354c60df76b02f57ec9ba76b0110680ee683017de5d9d33",
+      "bytes": 8838
+    },
+    {
+      "path": "prepare_latin_csv.py",
+      "sha256": "cc97f8346d80ce26066827bc25ef3b51e150f80ad425cec45cab7a9a4d7e9ba8",
+      "bytes": 10921
+    }
+  ]
+}

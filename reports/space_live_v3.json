@@ -1,0 +1,26 @@
+{
+  "phase": "complete",
+  "space": "shah-bakhsh/balcorpus-balochi-demo",
+  "tests": [
+    {
+      "script": "arabic",
+      "output": "سُہر پشکی جنے پاد اَتکہ\nشار ءِ دامن  ءَ بیپڑان ءَ\nنوک موریں گوراں دارانءَ",
+      "status": "8.7 seconds · 44 output tokens.",
+      "elapsed_seconds": 12.76,
+      "upload_and_inference": "PASS",
+      "accuracy_claim": false
+    },
+    {
+      "script": "latin_synthetic",
+      "output": "'baṭṭ o 'gōštē 'čet 'wārt 'sīr a'lās bī dāte 'manā 'zarrē zarr mā ko 'herrē herr 'ka 'čātā 'mo",
+      "status": "7.0 seconds · 55 output tokens.",
+      "elapsed_seconds": 10.69,
+      "upload_and_inference": "PASS",
+      "accuracy_claim": false
+    }
+  ],
+  "expected_adapter_revision": "602d04257c6f288f194389f26ab2c4894f33a028",
+  "runtime_stage": "RUNNING",
+  "verified_space_revision": "13dd995a1c3fcb95730471b679beb71a032ccd95",
+  "original_balchat_endpoint": "PASS"
+}

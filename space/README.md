@@ -20,7 +20,7 @@ tags:
 - image-to-text
 startup_duration_timeout: 30m
 preload_from_hub:
-- shah-bakhsh/BalOCR adapter_model.safetensors,adapter_config.json 01e46f15f5232ff51b70c2921e65c84c4fad7544
+- shah-bakhsh/BalOCR adapter_model.safetensors,adapter_config.json 602d04257c6f288f194389f26ab2c4894f33a028
 - PaddlePaddle/PaddleOCR-VL-1.6 model.safetensors,config.json,generation_config.json,preprocessor_config.json,processor_config.json,tokenizer.json,tokenizer.model,tokenizer_config.json,special_tokens_map.json,added_tokens.json,chat_template.jinja 132c45f52c0a26ed5a6b2f6bd8e3985794cc27dd
 ---
 
@@ -28,14 +28,14 @@ preload_from_hub:
 
 Upload a printed Balochi image in Arabic or Latin script and extract its visible text. A small crop is recommended on this CPU demo. The output length is bounded, and incomplete output is flagged.
 
-**Actual model:** `shah-bakhsh/BalOCR`, pinned to `01e46f15f5232ff51b70c2921e65c84c4fad7544`, using PaddleOCR-VL-1.6 base revision `132c45f52c0a26ed5a6b2f6bd8e3985794cc27dd`. The LoRA adapter completed one training pass over all 11,043 examples, followed by evaluation on 48 reserved diagnostics. Inference uses native Transformers code, FP32 and eager attention.
+**Actual model:** `shah-bakhsh/BalOCR` v3, pinned to `602d04257c6f288f194389f26ab2c4894f33a028`, using PaddleOCR-VL-1.6 base revision `132c45f52c0a26ed5a6b2f6bd8e3985794cc27dd`. The LoRA adapter continued from v2 for one full pass over all 24,608 examples, followed by comparison of both versions on 128 reserved diagnostics. Inference uses native Transformers code, FP32 and eager attention.
 
-Arabic output still has substantial errors and can repeat text on long passages. On the 24 synthetic Latin diagnostics, raw character error was 3.46%. On the 24 Arabic diagnostics it was 160.39%, including eight outputs that reached the generation cap. With NFC/whitespace normalization, Arabic character error was 72.10%. Insertions can raise CER above 100%. These diagnostics have unverified Arabic book independence and synthetic Latin images. [Complete results and limitations](https://huggingface.co/shah-bakhsh/BalOCR/blob/main/evaluation.json)
+Arabic output still has substantial errors and can repeat text on long passages. New Latin test CER was 0.0335% on 40 synthetic crops, and earlier synthetic Latin CER was 2.63% on 24 crops. These are not real-scan accuracy claims. Arabic raw CER was 109.80%, with five capped outputs, and NFC/whitespace CER was 70.53%. **Arabic word error rate regressed from 76.48% to 107.74%.** Insertions can raise error rates above 100%. The diagnostics have unverified source-book independence, synthetic Latin images using the same font families as training, and zero native-speaker reviews. [Complete results and limitations](https://huggingface.co/shah-bakhsh/BalOCR/blob/main/README.md)
 
-Hardware: CPU Basic; no paid GPU or provider endpoint. The first OCR request downloads/loads the pinned model; requests are serialized. CPU inference may take several minutes for a long crop. The example Latin image is synthetic printed text, not a real scan. See `examples/ATTRIBUTION.md` for the CC BY 4.0 image/text credits and OFL font provenance.
+Hardware: CPU Basic; no paid GPU or provider endpoint. The shared deployment includes the exact pinned adapter files and checks their SHA-256 before loading; the SDK downloads the same pinned files when that bundle is absent. The first OCR request loads the model; requests are serialized. CPU inference may take several minutes for a long crop. The example Latin image is synthetic printed text, not a real scan. See `examples/ATTRIBUTION.md` for the CC BY 4.0 image/text credits and OFL font provenance.
 
 The app does not add uploads or predictions to the training dataset. Gradio temporary uploads are scheduled for deletion after about 10 minutes; Hugging Face hosts and processes them.
 
-Project code: MIT. Base model: Apache 2.0. Example source text/images: CC BY 4.0. Fonts used to render Latin examples: SIL OFL 1.1. Individual attribution and modification notes accompany the examples.
+Project code: MIT. Base model and adapter: Apache 2.0. Public example source text/images: CC BY 4.0. Fonts used to render Latin examples: SIL OFL 1.1. Individual attribution and modification notes accompany the examples. The new training CSV has user-provided training authorization and unspecified source redistribution terms; its text/images are not included in this public app or repository.
 
 [Source code and training status](https://github.com/shah-bakhsh/BalOCR) · [Complete prepared data](https://huggingface.co/datasets/shah-bakhsh/BalDataset/tree/main/ocr/canonical)

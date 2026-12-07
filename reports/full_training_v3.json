@@ -1,0 +1,201 @@
+{
+  "baseline_v2": {
+    "ballatn_test": {
+      "all": {
+        "examples": 40,
+        "unfinished_predictions": 0,
+        "character_edits": 20,
+        "reference_characters": 8965,
+        "word_edits": 20,
+        "reference_words": 1644,
+        "nfc_whitespace_character_edits": 18,
+        "nfc_whitespace_reference_characters": 8965,
+        "cer": 0.002230897936419409,
+        "wer": 0.012165450121654502,
+        "nfc_whitespace_cer": 0.002007808142777468
+      },
+      "latin_synthetic": {
+        "examples": 40,
+        "unfinished_predictions": 0,
+        "character_edits": 20,
+        "reference_characters": 8965,
+        "word_edits": 20,
+        "reference_words": 1644,
+        "nfc_whitespace_character_edits": 18,
+        "nfc_whitespace_reference_characters": 8965,
+        "cer": 0.002230897936419409,
+        "wer": 0.012165450121654502,
+        "nfc_whitespace_cer": 0.002007808142777468
+      }
+    },
+    "ballatn_validation": {
+      "all": {
+        "examples": 40,
+        "unfinished_predictions": 0,
+        "character_edits": 20,
+        "reference_characters": 8489,
+        "word_edits": 21,
+        "reference_words": 1598,
+        "nfc_whitespace_character_edits": 20,
+        "nfc_whitespace_reference_characters": 8489,
+        "cer": 0.0023559901048415596,
+        "wer": 0.013141426783479349,
+        "nfc_whitespace_cer": 0.0023559901048415596
+      },
+      "latin_synthetic": {
+        "examples": 40,
+        "unfinished_predictions": 0,
+        "character_edits": 20,
+        "reference_characters": 8489,
+        "word_edits": 21,
+        "reference_words": 1598,
+        "nfc_whitespace_character_edits": 20,
+        "nfc_whitespace_reference_characters": 8489,
+        "cer": 0.0023559901048415596,
+        "wer": 0.013141426783479349,
+        "nfc_whitespace_cer": 0.0023559901048415596
+      }
+    },
+    "legacy_v2": {
+      "all": {
+        "examples": 48,
+        "unfinished_predictions": 8,
+        "character_edits": 34314,
+        "reference_characters": 26375,
+        "word_edits": 3422,
+        "reference_words": 5220,
+        "nfc_whitespace_character_edits": 15203,
+        "nfc_whitespace_reference_characters": 25935,
+        "cer": 1.301004739336493,
+        "wer": 0.6555555555555556,
+        "nfc_whitespace_cer": 0.5861962598804704
+      },
+      "arabic_real": {
+        "examples": 24,
+        "unfinished_predictions": 8,
+        "character_edits": 34138,
+        "reference_characters": 21285,
+        "word_edits": 3311,
+        "reference_words": 4329,
+        "nfc_whitespace_character_edits": 15030,
+        "nfc_whitespace_reference_characters": 20845,
+        "cer": 1.603852478271083,
+        "wer": 0.7648417648417648,
+        "nfc_whitespace_cer": 0.7210362197169585
+      },
+      "latin_synthetic": {
+        "examples": 24,
+        "unfinished_predictions": 0,
+        "character_edits": 176,
+        "reference_characters": 5090,
+        "word_edits": 111,
+        "reference_words": 891,
+        "nfc_whitespace_character_edits": 173,
+        "nfc_whitespace_reference_characters": 5090,
+        "cer": 0.03457760314341847,
+        "wer": 0.12457912457912458,
+        "nfc_whitespace_cer": 0.03398821218074656
+      }
+    }
+  },
+  "updated": {
+    "ballatn_test": {
+      "all": {
+        "examples": 40,
+        "unfinished_predictions": 0,
+        "character_edits": 3,
+        "reference_characters": 8965,
+        "word_edits": 2,
+        "reference_words": 1644,
+        "nfc_whitespace_character_edits": 3,
+        "nfc_whitespace_reference_characters": 8965,
+        "cer": 0.00033463469046291134,
+        "wer": 0.0012165450121654502,
+        "nfc_whitespace_cer": 0.00033463469046291134
+      },
+      "latin_synthetic": {
+        "examples": 40,
+        "unfinished_predictions": 0,
+        "character_edits": 3,
+        "reference_characters": 8965,
+        "word_edits": 2,
+        "reference_words": 1644,
+        "nfc_whitespace_character_edits": 3,
+        "nfc_whitespace_reference_characters": 8965,
+        "cer": 0.00033463469046291134,
+        "wer": 0.0012165450121654502,
+        "nfc_whitespace_cer": 0.00033463469046291134
+      }
+    },
+    "ballatn_validation": {
+      "all": {
+        "examples": 40,
+        "unfinished_predictions": 0,
+        "character_edits": 3,
+        "reference_characters": 8489,
+        "word_edits": 3,
+        "reference_words": 1598,
+        "nfc_whitespace_character_edits": 3,
+        "nfc_whitespace_reference_characters": 8489,
+        "cer": 0.00035339851572623396,
+        "wer": 0.0018773466833541927,
+        "nfc_whitespace_cer": 0.00035339851572623396
+      },
+      "latin_synthetic": {
+        "examples": 40,
+        "unfinished_predictions": 0,
+        "character_edits": 3,
+        "reference_characters": 8489,
+        "word_edits": 3,
+        "reference_words": 1598,
+        "nfc_whitespace_character_edits": 3,
+        "nfc_whitespace_reference_characters": 8489,
+        "cer": 0.00035339851572623396,
+        "wer": 0.0018773466833541927,
+        "nfc_whitespace_cer": 0.00035339851572623396
+      }
+    },
+    "legacy_v2": {
+      "all": {
+        "examples": 48,
+        "unfinished_predictions": 5,
+        "character_edits": 23505,
+        "reference_characters": 26375,
+        "word_edits": 4757,
+        "reference_words": 5220,
+        "nfc_whitespace_character_edits": 14832,
+        "nfc_whitespace_reference_characters": 25935,
+        "cer": 0.8911848341232228,
+        "wer": 0.9113026819923372,
+        "nfc_whitespace_cer": 0.5718912666281087
+      },
+      "arabic_real": {
+        "examples": 24,
+        "unfinished_predictions": 5,
+        "character_edits": 23371,
+        "reference_characters": 21285,
+        "word_edits": 4664,
+        "reference_words": 4329,
+        "nfc_whitespace_character_edits": 14702,
+        "nfc_whitespace_reference_characters": 20845,
+        "cer": 1.0980032887009632,
+        "wer": 1.0773850773850775,
+        "nfc_whitespace_cer": 0.7053010314224034
+      },
+      "latin_synthetic": {
+        "examples": 24,
+        "unfinished_predictions": 0,
+        "character_edits": 134,
+        "reference_characters": 5090,
+        "word_edits": 93,
+        "reference_words": 891,
+        "nfc_whitespace_character_edits": 130,
+        "nfc_whitespace_reference_characters": 5090,
+        "cer": 0.026326129666011788,
+        "wer": 0.10437710437710437,
+        "nfc_whitespace_cer": 0.025540275049115914
+      }
+    }
+  },
+  "limitations": "Synthetic new Latin images; source-book independence and real-scan accuracy unverified."
+}
